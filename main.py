@@ -1127,4 +1127,7 @@ if __name__ == '__main__':
             print("=== start tuna ===")
             tuna.run_tuna(5000,sys.argv[2])
 
-    app.run(host="0.0.0.0",debug=True)
+    # use_reloader=False: Colab ships watchdog, and with it the reloader restarts
+    # the server whenever a .py/.zip file changes under this folder, e.g. every
+    # project.zip the IDE uploads, which drops state and kills training.
+    app.run(host="0.0.0.0",debug=True,use_reloader=False)
